@@ -1,0 +1,26 @@
+name: Record pilot
+on:
+  workflow_dispatch:
+  push:
+    paths: ['episodes/blink/lines.json']
+permissions:
+  contents: read
+jobs:
+  speech:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update -qq && sudo apt-get install -y espeak-ng
+      - run: pip install kokoro-onnx soundfile
+      - run: python src/voice.py blink
+      - uses: actions/upload-artifact@v4
+        with:
+          name: takes
+          path: work/blink/
+          retention-days: 3

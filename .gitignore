@@ -1,0 +1,6 @@
+work/
+models/
+__pycache__/
+.env*
+*.npy
+*.wav
