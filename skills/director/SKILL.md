@@ -13,3 +13,9 @@ This is the series adaptation of the supplied Teles-2D Director. Work from the r
 4. Keep the key motivated by the sky and lamp positions. Separate dark hair from dark roofs with warm edge light. Take the bed down just before the reversal. Design an original sound for physical contact and a short tail. Return the last motion to the opening pose or finish a sentence across replay.
 5. Implement the new geometry and timing in code. Use the pilot as a runnable reference. Changing words alone does not create a new episode. Keep each episode's source independent and reproducible. Inspect two passes at minimum. First check silhouettes, faces and hand contact, then watch timing with sound and test the seam twice. Fix the render, do not just list defects. Check encoded duration, portrait size, frame count, intelligibility and peaks.
 6. Deliver the checked MP4, short cover line, caption and provenance note to the owner's queue. Keep a log of premises and twists to avoid repeats. Do not upload, schedule, or message viewers without separate publishing instructions. Never commit credentials or reference media.
+
+## Commands and continuity
+
+Use python3 tools/new.py SLUG, then write the story and replace the copied timing. Run python3 src/voice.py SLUG kokoro. Work from the takes and archive them with python3 tools/cache.py SLUG. Run bash render.sh SLUG cached. The compiled program work/SLUG/scene 360 0 24 48 writes three uncaptioned 360 × 640 RGB frames to stdout for framing tests. Use python3 tools/prompts.py 45 257 as an example for studying a transition. Do not carry a pilot-specific prop, line, sound effect or time offset into another story by accident.
+
+**Originality test.** If changing the costumes back would turn the new story into one of the five references, change the rule, relationship and consequence. Preserve the rhythm. Write a new joke. In the pilot the reversal comes from kindness. A second story should find another answer.

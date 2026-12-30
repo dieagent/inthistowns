@@ -13,6 +13,6 @@ Hero and change — Kit goes from terror to recognition. Format — 15 s, 360 fr
 |9.25–10.7|stone fingers present bear|honey spill|low reveal|bass step, chime|
 |10.7–12.5|bear held out|soft gold|hand insert|giant speaks gently|
 |12.5–14|Kit hugs bear|open shade|relieved medium|small thanks|
-|14–15|motion rewinds toward the first chase|sun glint|match opening|lead-in to first sentence|
+|14–15|cut back to the chase one second before frame zero|sun glint|match opening|lead-in to first sentence|
 
 Screen words — short gold serif excerpts at the lower third, reserve the bottom for Instagram. The last phrase rolls into “In this town”.

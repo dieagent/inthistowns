@@ -1,0 +1,41 @@
+name: Render episode
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: Episode folder
+        default: blink
+        required: true
+      speech:
+        type: choice
+        options:
+          - cached
+          - kokoro
+          - flite
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng unzip
+      - run: pip install -r requirements.txt
+      - if: inputs.speech == 'kokoro'
+        run: pip install kokoro-onnx soundfile
+      - name: Render and verify
+        env:
+          SLUG: ${{ inputs.episode }}
+          MODE: ${{ inputs.speech }}
+        run: bash render.sh "$SLUG" "$MODE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: episode
+          path: examples/${{ inputs.episode }}.mp4
+          if-no-files-found: error
